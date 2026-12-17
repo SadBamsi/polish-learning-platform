@@ -1,4 +1,4 @@
-import { parseKeepAlive } from '../harness/src/ollama.js';
+import { describeFetchError, parseKeepAlive } from '../harness/src/ollama.js';
 import {
   findLoadedModel,
   formatPromptReport,
@@ -15,7 +15,7 @@ async function getJson<T>(base: string, route: string, init?: RequestInit): Prom
   } catch (e) {
     throw new Error(
       `Нет связи с Ollama (${base}). Проверьте, что ПК включён, Ollama слушает нужный интерфейс, ` +
-        `VPN/LAN работает, firewall пропускает порт. Причина: ${(e as Error).message}`,
+        `VPN/LAN работает, firewall пропускает порт. Причина: ${describeFetchError(e)}`,
       { cause: e },
     );
   }

@@ -19,6 +19,8 @@ export interface AttemptLog {
   attempt: number;
   kind: 'no-blocks' | 'rejected' | 'checks-failed' | 'green';
   details: string;
+  /** Время ответа модели в мс. */
+  chatMs?: number;
 }
 
 export interface LoopResult {
@@ -80,13 +82,15 @@ export async function runTask(initial: ChatMessage[], deps: LoopDeps): Promise<L
   };
 
   for (let attempt = 1; attempt <= max; attempt++) {
+    const started = Date.now();
     const reply = await deps.chat(messages);
+    const chatMs = Date.now() - started;
     messages.push({ role: 'assistant', content: reply });
 
     const blocks = parseFileBlocks(reply);
     if (blocks.length === 0) {
       const details = 'В ответе нет блоков <file path="...">...</file>.';
-      log.push({ attempt, kind: 'no-blocks', details });
+      log.push({ attempt, kind: 'no-blocks', details, chatMs });
       messages.push({ role: 'user', content: `${details} Верни файлы в нужном формате.` });
       continue;
     }
@@ -96,7 +100,7 @@ export async function runTask(initial: ChatMessage[], deps: LoopDeps): Promise<L
     const problems = [...validate(blocks), ...(await testProblems(deps, blocks))];
     if (problems.length > 0) {
       const details = `Отклонено, ничего не записано:\n- ${problems.join('\n- ')}`;
-      log.push({ attempt, kind: 'rejected', details });
+      log.push({ attempt, kind: 'rejected', details, chatMs });
       messages.push({ role: 'user', content: `${details}\nИсправь и верни все файлы заново.` });
       continue;
     }
@@ -112,11 +116,11 @@ export async function runTask(initial: ChatMessage[], deps: LoopDeps): Promise<L
 
     const results = await deps.runChecks([...touched]);
     if (results.every((r) => r.ok) && results.length > 0) {
-      log.push({ attempt, kind: 'green', details: results.map((r) => r.name).join(', ') });
+      log.push({ attempt, kind: 'green', details: results.map((r) => r.name).join(', '), chatMs });
       return { status: 'green', attempts: attempt, files: [...touched], log, lastAttempt: {} };
     }
     const details = feedbackFor(results);
-    log.push({ attempt, kind: 'checks-failed', details });
+    log.push({ attempt, kind: 'checks-failed', details, chatMs });
     messages.push({
       role: 'user',
       content: `${details}\nИсправь и верни все изменённые файлы заново.`,

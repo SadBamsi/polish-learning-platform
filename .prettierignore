@@ -3,3 +3,4 @@ dist
 coverage
 .harness
 package-lock.json
+server/drizzle

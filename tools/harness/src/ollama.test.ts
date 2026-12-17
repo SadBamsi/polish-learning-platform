@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createOllamaChat, parseKeepAlive } from './ollama.js';
+import { createOllamaChat, describeFetchError, parseKeepAlive, parseThink } from './ollama.js';
 
 describe('parseKeepAlive', () => {
   it('пустое значение — не задавать', () => {
@@ -46,5 +46,76 @@ describe('createOllamaChat', () => {
     await createOllamaChat({ baseUrl: 'http://h:1', model: 'm' })([]);
     const call = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(JSON.parse(call[1].body as string)).not.toHaveProperty('keep_alive');
+  });
+
+  it('повторяет запрос при сетевой ошибке и в итоге успевает', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError('fetch failed'))
+      .mockRejectedValueOnce(new TypeError('fetch failed'))
+      .mockResolvedValueOnce(okResponse());
+    vi.stubGlobal('fetch', fetchMock);
+    const chat = createOllamaChat({ baseUrl: 'http://h:1', model: 'm', retryDelaysMs: [1, 1] });
+    expect(await chat([])).toBe('ok');
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('после исчерпания повторов сообщает код причины', async () => {
+    const err = Object.assign(new TypeError('fetch failed'), { cause: { code: 'ECONNREFUSED' } });
+    const fetchMock = vi.fn().mockRejectedValue(err);
+    vi.stubGlobal('fetch', fetchMock);
+    const chat = createOllamaChat({ baseUrl: 'http://h:1', model: 'm', retryDelaysMs: [1] });
+    await expect(chat([])).rejects.toThrowError(/ECONNREFUSED/);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('не повторяет при HTTP-ошибке', async () => {
+    const fetchMock = vi.fn(async () => new Response('boom', { status: 500 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const chat = createOllamaChat({ baseUrl: 'http://h:1', model: 'm', retryDelaysMs: [1, 1] });
+    await expect(chat([])).rejects.toThrowError(/500/);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('describeFetchError', () => {
+  it('без причины возвращает сообщение', () => {
+    expect(describeFetchError(new Error('x'))).toBe('x');
+  });
+});
+
+describe('parseThink', () => {
+  it('разбирает булевы значения и уровни', () => {
+    expect(parseThink(undefined)).toBeUndefined();
+    expect(parseThink('true')).toBe(true);
+    expect(parseThink('false')).toBe(false);
+    expect(parseThink('low')).toBe('low');
+  });
+});
+
+describe('think и num_predict в запросе', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+  it('передаёт think и num_predict', async () => {
+    const fetchMock = vi.fn(
+      async () => new Response(JSON.stringify({ message: { content: 'ok' } }), { status: 200 }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    await createOllamaChat({ baseUrl: 'http://h:1', model: 'm', think: 'low', numPredict: 100 })(
+      [],
+    );
+    const call = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const sent = JSON.parse(call[1].body as string);
+    expect(sent.think).toBe('low');
+    expect(sent.options.num_predict).toBe(100);
+  });
+  it('не повторяет при таймауте', async () => {
+    const timeout = Object.assign(new Error('timeout'), { name: 'TimeoutError' });
+    const fetchMock = vi.fn().mockRejectedValue(timeout);
+    vi.stubGlobal('fetch', fetchMock);
+    const chat = createOllamaChat({ baseUrl: 'http://h:1', model: 'm', retryDelaysMs: [1, 1] });
+    await expect(chat([])).rejects.toThrow();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

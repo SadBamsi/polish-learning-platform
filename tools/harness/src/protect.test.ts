@@ -11,6 +11,8 @@ describe('isProtected', () => {
     'vitest.config.ts',
     'web/vitest.config.ts',
     'package.json',
+    'server/drizzle.config.ts',
+    'server/drizzle/0000_init/migration.sql',
     'server/package.json',
     '.env',
     '.env.example',

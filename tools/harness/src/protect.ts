@@ -7,6 +7,8 @@ export const PROTECTED_PATTERNS: readonly string[] = [
   '**/.prettierrc*',
   '**/vitest.config.*',
   '**/package.json',
+  '**/drizzle.config.*',
+  'server/drizzle/**',
   'package-lock.json',
   '.gitignore',
   '.env',
