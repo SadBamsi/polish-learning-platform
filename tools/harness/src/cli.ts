@@ -4,7 +4,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { createRunChecks } from './checks.js';
 import { runTask } from './loop.js';
-import { createOllamaChat } from './ollama.js';
+import { createOllamaChat, parseKeepAlive } from './ollama.js';
 import { buildInitialMessages } from './prompt.js';
 
 const exec = promisify(execFile);
@@ -49,6 +49,7 @@ async function main(): Promise<void> {
     chat: createOllamaChat({
       baseUrl,
       model,
+      keepAlive: parseKeepAlive(process.env['OLLAMA_KEEP_ALIVE'] ?? '30s'),
       numCtx: Number(process.env['OLLAMA_NUM_CTX'] ?? 32768),
       temperature: Number(process.env['OLLAMA_TEMPERATURE'] ?? 0.3),
     }),

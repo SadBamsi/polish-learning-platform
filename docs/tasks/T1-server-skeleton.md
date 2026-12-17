@@ -14,3 +14,13 @@
 
 Тесты: `/health`; конфиг с значениями по умолчанию; конфиг с невалидным `PORT`.
 Запрещено: менять защищённые файлы.
+
+## Заметки по окружению (для исполнителя)
+
+- ESM, `module: NodeNext`: относительные импорты пишутся с суффиксом `.js` (`import { x } from './config.js'`), даже для `.ts`-файлов.
+- `verbatimModuleSyntax`: типы импортируются через `import type` / `import { type X }`.
+- `noUncheckedIndexedAccess` включён: элемент массива или `Record` может быть `undefined`.
+- Установлены: `fastify` 5.12.10, `zod` 4.6.7. Других зависимостей нет и добавлять их нельзя. Тесты используют `vitest` (уже установлен в корне) и `app.inject` из Fastify.
+- Тестовые файлы называются `*.test.ts` и лежат рядом с кодом.
+- `src/index.ts` читает `process.env`, вызывает `loadConfig`, затем `buildApp(config).listen({ port, host: '0.0.0.0' })`.
+- `DATABASE_URL`: строка, по умолчанию `./data/app.sqlite`.

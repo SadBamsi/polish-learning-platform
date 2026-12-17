@@ -1,0 +1,14 @@
+{
+  "name": "@plp/server",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "fastify": "5.12.10",
+    "zod": "4.6.7"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts"
+  }
+}

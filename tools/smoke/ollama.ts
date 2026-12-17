@@ -1,3 +1,4 @@
+import { parseKeepAlive } from '../harness/src/ollama.js';
 import {
   findLoadedModel,
   formatPromptReport,
@@ -41,6 +42,7 @@ async function main(): Promise<void> {
   const names = (tags.models ?? []).map((m) => m.name);
   console.log(`Установленные модели: ${names.length ? names.join(', ') : '(нет)'}`);
 
+  const keepAlive = parseKeepAlive(process.env['OLLAMA_KEEP_ALIVE'] ?? '30s');
   const model = process.env['OLLAMA_MODEL'];
   if (!model) {
     console.error('Задайте OLLAMA_MODEL (одно из имён выше) и повторите.');
@@ -59,6 +61,7 @@ async function main(): Promise<void> {
       model,
       prompt: 'Write a TypeScript function that reverses a string, with a short explanation.',
       stream: false,
+      keep_alive: keepAlive,
       options: {
         num_ctx: Number(process.env['OLLAMA_NUM_CTX'] ?? 32768),
         num_predict: 256,
@@ -77,6 +80,7 @@ async function main(): Promise<void> {
       model,
       prompt: makeLongPrompt(lines),
       stream: false,
+      keep_alive: keepAlive,
       options: { num_ctx: ctx, num_predict: 8, temperature: 0 },
     }),
   });
