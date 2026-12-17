@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { checkWritablePath, isProtected } from './protect.js';
+
+describe('isProtected', () => {
+  it.each([
+    'eslint.config.js',
+    'server/eslint.config.mjs',
+    'tsconfig.json',
+    'server/tsconfig.build.json',
+    '.prettierrc',
+    'vitest.config.ts',
+    'web/vitest.config.ts',
+    'package.json',
+    'server/package.json',
+    '.env',
+    '.env.example',
+    'tools/harness/src/loop.ts',
+    '.git/config',
+  ])('защищён: %s', (p) => {
+    expect(isProtected(p)).toBe(true);
+  });
+
+  it.each(['server/src/app.ts', 'shared/schemas.ts', 'docs/tasks/T1.md', 'server/src/tsconfig.ts'])(
+    'не защищён: %s',
+    (p) => {
+      expect(isProtected(p)).toBe(false);
+    },
+  );
+
+  it('не обходится через ./ и лишние сегменты', () => {
+    expect(isProtected('./server/../package.json')).toBe(true);
+  });
+});
+
+describe('checkWritablePath', () => {
+  it('отклоняет выход из репозитория и абсолютные пути', () => {
+    expect(checkWritablePath('../x.ts')).toMatch(/за пределы/);
+    expect(checkWritablePath('/etc/passwd')).toMatch(/абсолютный/);
+    expect(checkWritablePath('a/../../x.ts')).toMatch(/за пределы/);
+  });
+  it('разрешает обычный путь', () => {
+    expect(checkWritablePath('server/src/app.ts')).toBeNull();
+  });
+});
