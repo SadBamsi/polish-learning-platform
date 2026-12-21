@@ -17,6 +17,8 @@ export const PROTECTED_PATTERNS: readonly string[] = [
   '.harness/**',
   'tools/harness/**',
   'docs/architecture.md',
+  'web/index.html',
+  '**/vite.config.*',
 ];
 
 export function globToRegExp(glob: string): RegExp {

@@ -10,6 +10,8 @@ describe('isProtected', () => {
     '.prettierrc',
     'vitest.config.ts',
     'web/vitest.config.ts',
+    'web/vite.config.ts',
+    'web/index.html',
     'package.json',
     'server/drizzle.config.ts',
     'server/drizzle/0000_init/migration.sql',
@@ -22,12 +24,15 @@ describe('isProtected', () => {
     expect(isProtected(p)).toBe(true);
   });
 
-  it.each(['server/src/app.ts', 'shared/schemas.ts', 'docs/tasks/T1.md', 'server/src/tsconfig.ts'])(
-    'не защищён: %s',
-    (p) => {
-      expect(isProtected(p)).toBe(false);
-    },
-  );
+  it.each([
+    'server/src/app.ts',
+    'shared/schemas.ts',
+    'web/src/App.tsx',
+    'docs/tasks/T1.md',
+    'server/src/tsconfig.ts',
+  ])('не защищён: %s', (p) => {
+    expect(isProtected(p)).toBe(false);
+  });
 
   it('не обходится через ./ и лишние сегменты', () => {
     expect(isProtected('./server/../package.json')).toBe(true);

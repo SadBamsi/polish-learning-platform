@@ -27,3 +27,19 @@ export function checkTestChange(relPath: string, before: string | null, after: s
   }
   return problems;
 }
+
+const SOURCE_DIRS = /^(?:server|shared|web)\/src\//;
+
+/**
+ * Путь файла с тестами, который обязан существовать рядом с исходником,
+ * либо null, если для файла тесты не требуются (тесты, `.d.ts`, `index.ts`,
+ * файлы вне `server/src`, `shared/src`, `web/src`).
+ */
+export function expectedTestPath(relPath: string): string | null {
+  if (!SOURCE_DIRS.test(relPath)) return null;
+  if (isTestFile(relPath) || relPath.endsWith('.d.ts')) return null;
+  const match = /^(.*)\.(ts|tsx)$/.exec(relPath);
+  if (match === null) return null;
+  if (relPath.endsWith('/index.ts') || /\/main\.tsx?$/.test(relPath)) return null;
+  return `${match[1] as string}.test.${match[2] as string}`;
+}
