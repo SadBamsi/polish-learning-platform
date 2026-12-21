@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import type { QueueItem } from '@plp/shared';
-import { audioUrl } from './audio.js';
+import { AudioControls } from './AudioControls.js';
 import type { AudioPlayer } from './audio.js';
 
 export interface ChooseExerciseProps {
@@ -19,21 +19,8 @@ interface AnswerState {
 export function ChooseExercise(props: ChooseExerciseProps): ReactElement {
   const { item, player, onAnswer, onNext } = props;
   const [answer, setAnswer] = useState<AnswerState | null>(null);
-  const [audioError, setAudioError] = useState(false);
 
   const options: readonly string[] = item.options ?? [];
-  const hasAudio: boolean = item.phrase.audioPath !== null;
-  const hasSlow: boolean = item.phrase.audioSlowPath !== null;
-  const noAudio: boolean = !hasAudio && !hasSlow;
-
-  const play = async (path: string): Promise<void> => {
-    try {
-      await player.play(audioUrl(path));
-      setAudioError(false);
-    } catch {
-      setAudioError(true);
-    }
-  };
 
   const choose = (selected: string): void => {
     if (answer !== null) {
@@ -46,28 +33,7 @@ export function ChooseExercise(props: ChooseExerciseProps): ReactElement {
 
   return (
     <section>
-      <div>
-        <button
-          type="button"
-          disabled={!hasAudio}
-          onClick={() => {
-            void play(item.phrase.audioPath ?? '');
-          }}
-        >
-          Слушать
-        </button>
-        <button
-          type="button"
-          disabled={noAudio}
-          onClick={() => {
-            void play(item.phrase.audioSlowPath ?? item.phrase.audioPath ?? '');
-          }}
-        >
-          Медленнее
-        </button>
-      </div>
-      {noAudio ? <p>Аудио пока недоступно</p> : null}
-      {audioError ? <p>Не удалось воспроизвести звук</p> : null}
+      <AudioControls phrase={item.phrase} player={player} />
       {options.length === 0 ? (
         <p>Нет вариантов ответа</p>
       ) : (

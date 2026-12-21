@@ -5,6 +5,8 @@ import { ApiError } from './api.js';
 import type { ApiClient } from './api.js';
 import type { AudioPlayer } from './audio.js';
 import { ChooseExercise } from './ChooseExercise.js';
+import { DictationExercise } from './DictationExercise.js';
+import { dictationRating } from './dictation.js';
 
 export interface AppProps {
   api: ApiClient;
@@ -12,7 +14,6 @@ export interface AppProps {
 }
 
 const QUEUE_LIMIT = 10;
-const QUEUE_KIND = 'listen_choose' as const;
 const RATING_GOOD: Rating = 3;
 const RATING_AGAIN: Rating = 1;
 const UNKNOWN_ERROR_MESSAGE = 'неизвестная ошибка';
@@ -44,7 +45,7 @@ export function App(props: AppProps): ReactElement {
       setLoading(true);
       setError(null);
       try {
-        const next = await api.getQueue({ limit: QUEUE_LIMIT, kind: QUEUE_KIND });
+        const next = await api.getQueue({ limit: QUEUE_LIMIT });
         if (cancelled) {
           return;
         }
@@ -74,8 +75,7 @@ export function App(props: AppProps): ReactElement {
     setReloadToken((token) => token + 1);
   };
 
-  const handleAnswer = (item: QueueItem, answer: { selected: string; correct: boolean }): void => {
-    const rating: Rating = answer.correct ? RATING_GOOD : RATING_AGAIN;
+  const handleAnswer = (item: QueueItem, rating: Rating): void => {
     void api.postReview({ cardId: item.cardId, rating }).then(
       () => {
         if (aliveRef.current) {
@@ -127,20 +127,46 @@ export function App(props: AppProps): ReactElement {
     );
   }
 
+  let exercise: ReactElement;
+  switch (item.kind) {
+    case 'listen_choose':
+      exercise = (
+        <ChooseExercise
+          key={item.cardId}
+          item={item}
+          player={player}
+          onAnswer={(answer) => {
+            handleAnswer(item, answer.correct ? RATING_GOOD : RATING_AGAIN);
+          }}
+          onNext={handleNext}
+        />
+      );
+      break;
+    case 'listen_type':
+      exercise = (
+        <DictationExercise
+          key={item.cardId}
+          item={item}
+          player={player}
+          onAnswer={(answer) => {
+            handleAnswer(item, dictationRating(answer.result));
+          }}
+          onNext={handleNext}
+        />
+      );
+      break;
+    default: {
+      const exhaustive: never = item.kind;
+      throw new Error(`Неизвестный вид упражнения: ${String(exhaustive)}`);
+    }
+  }
+
   return (
     <div>
       <p>
         Карточка {index + 1} из {items.length}
       </p>
-      <ChooseExercise
-        key={item.cardId}
-        item={item}
-        player={player}
-        onAnswer={(answer) => {
-          handleAnswer(item, answer);
-        }}
-        onNext={handleNext}
-      />
+      {exercise}
       {saveError ? <p>Не удалось сохранить оценку</p> : null}
     </div>
   );
