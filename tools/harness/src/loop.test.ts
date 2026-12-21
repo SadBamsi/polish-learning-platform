@@ -67,6 +67,17 @@ describe('runTask', () => {
     expect(r.log[0]?.details).toMatch(/уменьшилось/);
   });
 
+  it('отклоняет исходник без файла тестов и принимает с тестами', async () => {
+    const src = file('server/src/a.ts', 'export const a = 1;');
+    const test = file('server/src/a.test.ts', "it('a', () => {});");
+    const seen: ChatMessage[][] = [];
+    const r = await runTask([], deps([src, `${src}\n${test}`], [green], seen));
+    expect(r.status).toBe('green');
+    expect(r.attempts).toBe(2);
+    expect(r.log[0]?.kind).toBe('rejected');
+    expect(r.log[0]?.details).toContain('server/src/a.test.ts');
+  });
+
   it('просит формат, если блоков нет', async () => {
     const r = await runTask([], deps(['вот ответ без файлов'], [green]));
     expect(r.status).toBe('failed');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkTestChange, isTestFile } from './testGuard.js';
+import { checkTestChange, expectedTestPath, isTestFile } from './testGuard.js';
 
 const base = `it('a', () => { expect(1).toBe(1); });\nit('b', () => { expect(2).toBe(2); });\n`;
 
@@ -40,5 +40,22 @@ describe('checkTestChange', () => {
   });
   it('ловит skip даже в новом файле', () => {
     expect(checkTestChange('n.test.ts', null, `it.skip('a', () => {});`).length).toBeGreaterThan(0);
+  });
+});
+
+describe('expectedTestPath', () => {
+  it('требует тест рядом с исходником', () => {
+    expect(expectedTestPath('server/src/api/service.ts')).toBe('server/src/api/service.test.ts');
+    expect(expectedTestPath('web/src/App.tsx')).toBe('web/src/App.test.tsx');
+  });
+
+  it('не требует тесты для тестов, index.ts, .d.ts и файлов вне src', () => {
+    expect(expectedTestPath('server/src/a.test.ts')).toBeNull();
+    expect(expectedTestPath('server/src/index.ts')).toBeNull();
+    expect(expectedTestPath('shared/src/index.ts')).toBeNull();
+    expect(expectedTestPath('web/src/main.tsx')).toBeNull();
+    expect(expectedTestPath('server/src/types.d.ts')).toBeNull();
+    expect(expectedTestPath('tools/harness/src/a.ts')).toBeNull();
+    expect(expectedTestPath('src/a.ts')).toBeNull();
   });
 });

@@ -9,8 +9,9 @@
     "skipLibCheck": true,
     "types": ["node"],
     "isolatedModules": true,
-    "verbatimModuleSyntax": true
+    "verbatimModuleSyntax": true,
+    "jsx": "react-jsx"
   },
-  "include": ["tools/**/*.ts", "server/**/*.ts", "shared/**/*.ts"],
+  "include": ["tools/**/*.ts", "server/**/*.ts", "shared/**/*.ts", "web/**/*.ts", "web/**/*.tsx"],
   "exclude": ["node_modules", "dist"]
 }

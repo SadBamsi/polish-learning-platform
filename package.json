@@ -6,7 +6,9 @@
     "node": ">=22"
   },
   "workspaces": [
+    "shared",
     "server",
+    "web",
     "tools/harness"
   ],
   "scripts": {
@@ -20,6 +22,7 @@
   "devDependencies": {
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
+    "jsdom": "29.1.1",
     "prettier": "3.10.3",
     "tsx": "4.23.16",
     "typescript": "6.0.3",

@@ -1,0 +1,147 @@
+import { useEffect, useRef, useState } from 'react';
+import type { ReactElement } from 'react';
+import type { QueueItem, Rating } from '@plp/shared';
+import { ApiError } from './api.js';
+import type { ApiClient } from './api.js';
+import type { AudioPlayer } from './audio.js';
+import { ChooseExercise } from './ChooseExercise.js';
+
+export interface AppProps {
+  api: ApiClient;
+  player: AudioPlayer;
+}
+
+const QUEUE_LIMIT = 10;
+const QUEUE_KIND = 'listen_choose' as const;
+const RATING_GOOD: Rating = 3;
+const RATING_AGAIN: Rating = 1;
+const UNKNOWN_ERROR_MESSAGE = 'неизвестная ошибка';
+
+function describeError(error: unknown): string {
+  return error instanceof ApiError ? error.message : UNKNOWN_ERROR_MESSAGE;
+}
+
+export function App(props: AppProps): ReactElement {
+  const { api, player } = props;
+  const [items, setItems] = useState<readonly QueueItem[]>([]);
+  const [index, setIndex] = useState<number>(0);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<boolean>(false);
+  const [reloadToken, setReloadToken] = useState<number>(0);
+  const aliveRef = useRef<boolean>(true);
+
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const run = async (): Promise<void> => {
+      setLoading(true);
+      setError(null);
+      try {
+        const next = await api.getQueue({ limit: QUEUE_LIMIT, kind: QUEUE_KIND });
+        if (cancelled) {
+          return;
+        }
+        setItems(next);
+        setIndex(0);
+        setSaveError(false);
+      } catch (caught) {
+        if (cancelled) {
+          return;
+        }
+        setItems([]);
+        setIndex(0);
+        setError(describeError(caught));
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+    void run();
+    return () => {
+      cancelled = true;
+    };
+  }, [api, reloadToken]);
+
+  const reload = (): void => {
+    setReloadToken((token) => token + 1);
+  };
+
+  const handleAnswer = (item: QueueItem, answer: { selected: string; correct: boolean }): void => {
+    const rating: Rating = answer.correct ? RATING_GOOD : RATING_AGAIN;
+    void api.postReview({ cardId: item.cardId, rating }).then(
+      () => {
+        if (aliveRef.current) {
+          setSaveError(false);
+        }
+      },
+      () => {
+        if (aliveRef.current) {
+          setSaveError(true);
+        }
+      },
+    );
+  };
+
+  const handleNext = (): void => {
+    setSaveError(false);
+    setIndex((current) => current + 1);
+  };
+
+  if (loading) {
+    return <p>Загрузка…</p>;
+  }
+
+  if (error !== null) {
+    return (
+      <div>
+        <p>Не удалось загрузить карточки: {error}</p>
+        <button type="button" onClick={reload}>
+          Повторить
+        </button>
+      </div>
+    );
+  }
+
+  if (items.length === 0) {
+    return <p>На сегодня всё. Возвращайтесь позже.</p>;
+  }
+
+  const item: QueueItem | undefined = items[index];
+
+  if (item === undefined) {
+    return (
+      <div>
+        <p>Сессия завершена</p>
+        <button type="button" onClick={reload}>
+          Загрузить ещё
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <p>
+        Карточка {index + 1} из {items.length}
+      </p>
+      <ChooseExercise
+        key={item.cardId}
+        item={item}
+        player={player}
+        onAnswer={(answer) => {
+          handleAnswer(item, answer);
+        }}
+        onNext={handleNext}
+      />
+      {saveError ? <p>Не удалось сохранить оценку</p> : null}
+    </div>
+  );
+}

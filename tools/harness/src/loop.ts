@@ -3,7 +3,7 @@ import path from 'node:path';
 import { type Chat, type ChatMessage } from './ollama.js';
 import { parseFileBlocks, type FileBlock } from './fileBlocks.js';
 import { checkWritablePath, normalizeRelative } from './protect.js';
-import { checkTestChange, isTestFile } from './testGuard.js';
+import { checkTestChange, expectedTestPath, isTestFile } from './testGuard.js';
 import { type CheckResult, type RunChecks } from './checks.js';
 
 export interface LoopDeps {
@@ -56,6 +56,13 @@ async function testProblems(deps: LoopDeps, blocks: FileBlock[]): Promise<string
     const rel = normalizeRelative(b.path);
     if (!isTestFile(rel)) continue;
     problems.push(...checkTestChange(rel, await deps.readBaseline(rel), b.content));
+  }
+  const written = new Set(blocks.map((b) => normalizeRelative(b.path)));
+  for (const rel of written) {
+    const expected = expectedTestPath(rel);
+    if (expected === null || written.has(expected)) continue;
+    if ((await readIfExists(path.join(deps.root, expected))) !== null) continue;
+    problems.push(`${rel}: нет файла тестов ${expected}. Тесты обязательны, добавь его в ответ.`);
   }
   return problems;
 }
