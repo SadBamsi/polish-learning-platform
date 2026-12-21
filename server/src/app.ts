@@ -1,5 +1,6 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { Config } from './config.js';
+import { registerAudioRoutes } from './audio/serve.js';
 import { registerApiRoutes, type ApiDeps } from './api/routes.js';
 
 declare module 'fastify' {
@@ -12,7 +13,8 @@ declare module 'fastify' {
  * Собирает Fastify-приложение. Порт НЕ открывается:
  * в тестах используется `app.inject`, в проде — `buildApp(config).listen(...)`.
  *
- * Маршруты `/api/*` регистрируются только если передан `deps`.
+ * Маршруты `/api/*` регистрируются только если передан `deps`,
+ * раздача аудио по `/audio/*` — только если в `deps` задан `audioDir`.
  */
 export function buildApp(config: Config, deps?: ApiDeps): FastifyInstance {
   const app = Fastify({ logger: false });
@@ -27,6 +29,10 @@ export function buildApp(config: Config, deps?: ApiDeps): FastifyInstance {
 
   if (deps !== undefined) {
     registerApiRoutes(app, deps);
+
+    if (deps.audioDir !== undefined) {
+      registerAudioRoutes(app, deps.audioDir);
+    }
   }
 
   return app;

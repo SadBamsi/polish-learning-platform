@@ -117,3 +117,11 @@ docs/            architecture.md, tasks/
 - API отличается от v5: `await DefaultScheduler({ version: 'FSRS-7' })`, `scheduler.newCard({ now, cardId })`, `scheduler.review({ card, grade, now })` → `{ card, revlog }`.
 - Для `review` обязательны все поля карточки: `cardId` (строка), `stability`, `stabilityFast`, `difficulty`, `state`, `scheduleStatus`, `dueAt`, `lastReviewAt`, `reps`, `lapses`, `scheduledDays`, `learningStep`. Поэтому в таблице `cards` есть `stability_fast`, `scheduled_days`, `learning_step` (миграция 0001).
 - Без явной версии тип планировщика — объединение FSRS-6 и FSRS-7 и `stabilityFast` «пропадает» в типах.
+
+## 9. Контент и аудио (проверено)
+
+- Фразы курса: `content/phrases.json` (написан Claude, в git). Порядок в файле = порядок обучения (`id` фразы идёт по нему). Загрузка в БД идемпотентна: `npm run content:load -w @plp/server`. Польский текст и переводы носителем языка не проверялись.
+- Аудио: `npm run audio:generate -w @plp/server` создаёт для каждой фразы два WAV (22050 Гц, моно): обычный и медленный (`--length-scale 1.6`, замер: в 1,53 раза длиннее обычного в среднем). Имена `gosia/<16 hex от sha256(pl)>.wav` и `.slow.wav`, пути относительно `AUDIO_DIR` пишутся в `phrases.audio_path` и `audio_slow_path`. Синтез идёт во временный `.part.wav` с атомарным переименованием; повторный запуск пропускает готовое, `--force` пересоздаёт. Файлы лежат в `server/data/audio` (в git не попадают): 147 фраз ≈ 24 МБ.
+- Раздача: `@fastify/static` 11.0.0 по `/audio/...` (Range поддерживается, выход за каталог даёт 403). Включается, когда в `buildApp` передан `audioDir`.
+- Пути в `.env`/по умолчанию относительны каталога запуска. Через `npm run ... -w @plp/server` это `server/` (БД и аудио оказываются в `server/data`). Если запускать `tsx server/src/index.ts` из корня, БД и аудио будут искаться в корневом `data/`. Для деплоя задавать абсолютные `DATABASE_URL` и `AUDIO_DIR`.
+- Звук проверен только технически: файл отдаётся, браузер его декодирует и запускает воспроизведение. Как это звучит, не оценивалось.

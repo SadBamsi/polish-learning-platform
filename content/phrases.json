@@ -1,0 +1,737 @@
+[
+  {
+    "pl": "Cześć.",
+    "ru": "Привет.",
+    "tag": "greetings"
+  },
+  {
+    "pl": "Dzień dobry.",
+    "ru": "Добрый день.",
+    "tag": "greetings"
+  },
+  {
+    "pl": "Dobry wieczór.",
+    "ru": "Добрый вечер.",
+    "tag": "greetings"
+  },
+  {
+    "pl": "Dobranoc.",
+    "ru": "Спокойной ночи.",
+    "tag": "greetings"
+  },
+  {
+    "pl": "Do widzenia.",
+    "ru": "До свидания.",
+    "tag": "greetings"
+  },
+  {
+    "pl": "Na razie.",
+    "ru": "Пока.",
+    "tag": "greetings"
+  },
+  {
+    "pl": "Do zobaczenia.",
+    "ru": "До встречи.",
+    "tag": "greetings"
+  },
+  {
+    "pl": "Do jutra.",
+    "ru": "До завтра.",
+    "tag": "greetings"
+  },
+  {
+    "pl": "Wszystkiego dobrego.",
+    "ru": "Всего хорошего.",
+    "tag": "greetings"
+  },
+  {
+    "pl": "Tak.",
+    "ru": "Да.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Nie.",
+    "ru": "Нет.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Może.",
+    "ru": "Может быть.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Dobrze.",
+    "ru": "Хорошо.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Oczywiście.",
+    "ru": "Конечно.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Naprawdę?",
+    "ru": "Правда?",
+    "tag": "basics"
+  },
+  {
+    "pl": "Świetnie!",
+    "ru": "Отлично!",
+    "tag": "basics"
+  },
+  {
+    "pl": "Bardzo dobrze.",
+    "ru": "Очень хорошо.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Tak, proszę.",
+    "ru": "Да, пожалуйста.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Nie, dziękuję.",
+    "ru": "Нет, спасибо.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Niestety nie.",
+    "ru": "К сожалению, нет.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Nie ma problemu.",
+    "ru": "Нет проблем.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Wszystko w porządku.",
+    "ru": "Всё в порядке.",
+    "tag": "basics"
+  },
+  {
+    "pl": "Proszę.",
+    "ru": "Пожалуйста.",
+    "tag": "politeness"
+  },
+  {
+    "pl": "Dziękuję.",
+    "ru": "Спасибо.",
+    "tag": "politeness"
+  },
+  {
+    "pl": "Dziękuję bardzo.",
+    "ru": "Большое спасибо.",
+    "tag": "politeness"
+  },
+  {
+    "pl": "Nie ma za co.",
+    "ru": "Не за что.",
+    "tag": "politeness"
+  },
+  {
+    "pl": "Przepraszam.",
+    "ru": "Извините.",
+    "tag": "politeness"
+  },
+  {
+    "pl": "Smacznego.",
+    "ru": "Приятного аппетита.",
+    "tag": "politeness"
+  },
+  {
+    "pl": "Na zdrowie.",
+    "ru": "За здоровье!",
+    "tag": "politeness"
+  },
+  {
+    "pl": "Gratulacje!",
+    "ru": "Поздравляю!",
+    "tag": "politeness"
+  },
+  {
+    "pl": "Wszystkiego najlepszego!",
+    "ru": "Всего наилучшего!",
+    "tag": "politeness"
+  },
+  {
+    "pl": "Wesołych Świąt!",
+    "ru": "Весёлых праздников!",
+    "tag": "politeness"
+  },
+  {
+    "pl": "Nie wiem.",
+    "ru": "Я не знаю.",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Nie rozumiem.",
+    "ru": "Я не понимаю.",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Rozumiem.",
+    "ru": "Я понимаю.",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Proszę powtórzyć.",
+    "ru": "Повторите, пожалуйста.",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Proszę mówić wolniej.",
+    "ru": "Говорите, пожалуйста, медленнее.",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Mówię trochę po polsku.",
+    "ru": "Я немного говорю по-польски.",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Nie mówię dobrze po polsku.",
+    "ru": "Я плохо говорю по-польски.",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Co to znaczy?",
+    "ru": "Что это значит?",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Jak to się mówi po polsku?",
+    "ru": "Как это сказать по-польски?",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Mówisz po angielsku?",
+    "ru": "Ты говоришь по-английски?",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Czy mówi pan po rosyjsku?",
+    "ru": "Вы говорите по-русски?",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Uczę się polskiego.",
+    "ru": "Я учу польский.",
+    "tag": "understanding"
+  },
+  {
+    "pl": "Co to jest?",
+    "ru": "Что это?",
+    "tag": "questions"
+  },
+  {
+    "pl": "Kto to jest?",
+    "ru": "Кто это?",
+    "tag": "questions"
+  },
+  {
+    "pl": "Gdzie?",
+    "ru": "Где?",
+    "tag": "questions"
+  },
+  {
+    "pl": "Kiedy?",
+    "ru": "Когда?",
+    "tag": "questions"
+  },
+  {
+    "pl": "Dlaczego?",
+    "ru": "Почему?",
+    "tag": "questions"
+  },
+  {
+    "pl": "Jak?",
+    "ru": "Как?",
+    "tag": "questions"
+  },
+  {
+    "pl": "Ile?",
+    "ru": "Сколько?",
+    "tag": "questions"
+  },
+  {
+    "pl": "Gdzie jesteś?",
+    "ru": "Где ты?",
+    "tag": "questions"
+  },
+  {
+    "pl": "Co robisz?",
+    "ru": "Что ты делаешь?",
+    "tag": "questions"
+  },
+  {
+    "pl": "Jak się masz?",
+    "ru": "Как дела?",
+    "tag": "intro"
+  },
+  {
+    "pl": "Dobrze, a ty?",
+    "ru": "Хорошо, а у тебя?",
+    "tag": "intro"
+  },
+  {
+    "pl": "Dobrze, dziękuję.",
+    "ru": "Хорошо, спасибо.",
+    "tag": "intro"
+  },
+  {
+    "pl": "Co słychać?",
+    "ru": "Что нового?",
+    "tag": "intro"
+  },
+  {
+    "pl": "Jak masz na imię?",
+    "ru": "Как тебя зовут?",
+    "tag": "intro"
+  },
+  {
+    "pl": "Mam na imię Anna.",
+    "ru": "Меня зовут Анна.",
+    "tag": "intro"
+  },
+  {
+    "pl": "Miło mi.",
+    "ru": "Приятно познакомиться.",
+    "tag": "intro"
+  },
+  {
+    "pl": "Skąd jesteś?",
+    "ru": "Откуда ты?",
+    "tag": "intro"
+  },
+  {
+    "pl": "Jestem z Białorusi.",
+    "ru": "Я из Беларуси.",
+    "tag": "intro"
+  },
+  {
+    "pl": "Mieszkam w Polsce.",
+    "ru": "Я живу в Польше.",
+    "tag": "intro"
+  },
+  {
+    "pl": "Ile masz lat?",
+    "ru": "Сколько тебе лет?",
+    "tag": "intro"
+  },
+  {
+    "pl": "Pracuję w biurze.",
+    "ru": "Я работаю в офисе.",
+    "tag": "intro"
+  },
+  {
+    "pl": "Lubię Polskę.",
+    "ru": "Я люблю Польшу.",
+    "tag": "intro"
+  },
+  {
+    "pl": "Jeden.",
+    "ru": "Один.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Dwa.",
+    "ru": "Два.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Trzy.",
+    "ru": "Три.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Cztery.",
+    "ru": "Четыре.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Pięć.",
+    "ru": "Пять.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Sześć.",
+    "ru": "Шесть.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Siedem.",
+    "ru": "Семь.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Osiem.",
+    "ru": "Восемь.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Dziewięć.",
+    "ru": "Девять.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Dziesięć.",
+    "ru": "Десять.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Dwadzieścia.",
+    "ru": "Двадцать.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Sto.",
+    "ru": "Сто.",
+    "tag": "numbers"
+  },
+  {
+    "pl": "Dzisiaj.",
+    "ru": "Сегодня.",
+    "tag": "time"
+  },
+  {
+    "pl": "Jutro.",
+    "ru": "Завтра.",
+    "tag": "time"
+  },
+  {
+    "pl": "Wczoraj.",
+    "ru": "Вчера.",
+    "tag": "time"
+  },
+  {
+    "pl": "Teraz.",
+    "ru": "Сейчас.",
+    "tag": "time"
+  },
+  {
+    "pl": "Rano.",
+    "ru": "Утром.",
+    "tag": "time"
+  },
+  {
+    "pl": "Wieczorem.",
+    "ru": "Вечером.",
+    "tag": "time"
+  },
+  {
+    "pl": "Poniedziałek.",
+    "ru": "Понедельник.",
+    "tag": "time"
+  },
+  {
+    "pl": "Wtorek.",
+    "ru": "Вторник.",
+    "tag": "time"
+  },
+  {
+    "pl": "Środa.",
+    "ru": "Среда.",
+    "tag": "time"
+  },
+  {
+    "pl": "Czwartek.",
+    "ru": "Четверг.",
+    "tag": "time"
+  },
+  {
+    "pl": "Piątek.",
+    "ru": "Пятница.",
+    "tag": "time"
+  },
+  {
+    "pl": "Sobota.",
+    "ru": "Суббота.",
+    "tag": "time"
+  },
+  {
+    "pl": "Niedziela.",
+    "ru": "Воскресенье.",
+    "tag": "time"
+  },
+  {
+    "pl": "Która jest godzina?",
+    "ru": "Который час?",
+    "tag": "time"
+  },
+  {
+    "pl": "Jest dziesiąta.",
+    "ru": "Сейчас десять часов.",
+    "tag": "time"
+  },
+  {
+    "pl": "Jestem w domu.",
+    "ru": "Я дома.",
+    "tag": "daily"
+  },
+  {
+    "pl": "Jestem w pracy.",
+    "ru": "Я на работе.",
+    "tag": "daily"
+  },
+  {
+    "pl": "Zaraz wracam.",
+    "ru": "Я скоро вернусь.",
+    "tag": "daily"
+  },
+  {
+    "pl": "Poczekaj chwilę.",
+    "ru": "Подожди минутку.",
+    "tag": "daily"
+  },
+  {
+    "pl": "Chodźmy.",
+    "ru": "Пойдём.",
+    "tag": "daily"
+  },
+  {
+    "pl": "Muszę iść.",
+    "ru": "Мне нужно идти.",
+    "tag": "daily"
+  },
+  {
+    "pl": "Chcę iść do domu.",
+    "ru": "Я хочу пойти домой.",
+    "tag": "daily"
+  },
+  {
+    "pl": "Nie mam czasu.",
+    "ru": "У меня нет времени.",
+    "tag": "daily"
+  },
+  {
+    "pl": "Mam pytanie.",
+    "ru": "У меня есть вопрос.",
+    "tag": "daily"
+  },
+  {
+    "pl": "To jest książka.",
+    "ru": "Это книга.",
+    "tag": "daily"
+  },
+  {
+    "pl": "To jest kot.",
+    "ru": "Это кот.",
+    "tag": "daily"
+  },
+  {
+    "pl": "To jest pies.",
+    "ru": "Это собака.",
+    "tag": "daily"
+  },
+  {
+    "pl": "Mam psa.",
+    "ru": "У меня есть собака.",
+    "tag": "daily"
+  },
+  {
+    "pl": "To jest moja rodzina.",
+    "ru": "Это моя семья.",
+    "tag": "family"
+  },
+  {
+    "pl": "To jest mój brat.",
+    "ru": "Это мой брат.",
+    "tag": "family"
+  },
+  {
+    "pl": "To jest moja siostra.",
+    "ru": "Это моя сестра.",
+    "tag": "family"
+  },
+  {
+    "pl": "Moja mama jest w domu.",
+    "ru": "Моя мама дома.",
+    "tag": "family"
+  },
+  {
+    "pl": "Mój tata pracuje.",
+    "ru": "Мой папа работает.",
+    "tag": "family"
+  },
+  {
+    "pl": "Poproszę wodę.",
+    "ru": "Воду, пожалуйста.",
+    "tag": "food"
+  },
+  {
+    "pl": "Poproszę kawę.",
+    "ru": "Кофе, пожалуйста.",
+    "tag": "food"
+  },
+  {
+    "pl": "Poproszę herbatę.",
+    "ru": "Чай, пожалуйста.",
+    "tag": "food"
+  },
+  {
+    "pl": "Poproszę chleb.",
+    "ru": "Хлеб, пожалуйста.",
+    "tag": "food"
+  },
+  {
+    "pl": "Jestem głodny.",
+    "ru": "Я голоден.",
+    "tag": "food"
+  },
+  {
+    "pl": "Chce mi się pić.",
+    "ru": "Я хочу пить.",
+    "tag": "food"
+  },
+  {
+    "pl": "Lubię kawę.",
+    "ru": "Я люблю кофе.",
+    "tag": "food"
+  },
+  {
+    "pl": "Nie lubię mleka.",
+    "ru": "Я не люблю молоко.",
+    "tag": "food"
+  },
+  {
+    "pl": "Czy jest wolny stolik?",
+    "ru": "Есть свободный столик?",
+    "tag": "food"
+  },
+  {
+    "pl": "Stolik dla dwóch osób, proszę.",
+    "ru": "Столик на двоих, пожалуйста.",
+    "tag": "food"
+  },
+  {
+    "pl": "Poproszę rachunek.",
+    "ru": "Счёт, пожалуйста.",
+    "tag": "food"
+  },
+  {
+    "pl": "Ile to kosztuje?",
+    "ru": "Сколько это стоит?",
+    "tag": "shop"
+  },
+  {
+    "pl": "To jest za drogie.",
+    "ru": "Это слишком дорого.",
+    "tag": "shop"
+  },
+  {
+    "pl": "Czy mogę zapłacić kartą?",
+    "ru": "Могу я заплатить картой?",
+    "tag": "shop"
+  },
+  {
+    "pl": "Poproszę to.",
+    "ru": "Вот это, пожалуйста.",
+    "tag": "shop"
+  },
+  {
+    "pl": "Gdzie jest toaleta?",
+    "ru": "Где туалет?",
+    "tag": "directions"
+  },
+  {
+    "pl": "Gdzie jest dworzec?",
+    "ru": "Где вокзал?",
+    "tag": "directions"
+  },
+  {
+    "pl": "Gdzie jest przystanek?",
+    "ru": "Где остановка?",
+    "tag": "directions"
+  },
+  {
+    "pl": "Proszę iść prosto.",
+    "ru": "Идите прямо.",
+    "tag": "directions"
+  },
+  {
+    "pl": "Proszę skręcić w lewo.",
+    "ru": "Поверните налево.",
+    "tag": "directions"
+  },
+  {
+    "pl": "Proszę skręcić w prawo.",
+    "ru": "Поверните направо.",
+    "tag": "directions"
+  },
+  {
+    "pl": "To daleko?",
+    "ru": "Это далеко?",
+    "tag": "directions"
+  },
+  {
+    "pl": "To jest blisko.",
+    "ru": "Это близко.",
+    "tag": "directions"
+  },
+  {
+    "pl": "Poproszę jeden bilet.",
+    "ru": "Один билет, пожалуйста.",
+    "tag": "directions"
+  },
+  {
+    "pl": "Czy ten autobus jedzie do centrum?",
+    "ru": "Этот автобус едет в центр?",
+    "tag": "directions"
+  },
+  {
+    "pl": "Pomocy!",
+    "ru": "Помогите!",
+    "tag": "health"
+  },
+  {
+    "pl": "Potrzebuję pomocy.",
+    "ru": "Мне нужна помощь.",
+    "tag": "health"
+  },
+  {
+    "pl": "Potrzebuję lekarza.",
+    "ru": "Мне нужен врач.",
+    "tag": "health"
+  },
+  {
+    "pl": "Boli mnie głowa.",
+    "ru": "У меня болит голова.",
+    "tag": "health"
+  },
+  {
+    "pl": "Jestem chory.",
+    "ru": "Я болен.",
+    "tag": "health"
+  },
+  {
+    "pl": "Gdzie jest apteka?",
+    "ru": "Где аптека?",
+    "tag": "health"
+  },
+  {
+    "pl": "Jaka jest pogoda?",
+    "ru": "Какая погода?",
+    "tag": "weather"
+  },
+  {
+    "pl": "Jest zimno.",
+    "ru": "Холодно.",
+    "tag": "weather"
+  },
+  {
+    "pl": "Jest ciepło.",
+    "ru": "Тепло.",
+    "tag": "weather"
+  },
+  {
+    "pl": "Jest słonecznie.",
+    "ru": "Солнечно.",
+    "tag": "weather"
+  },
+  {
+    "pl": "Pada deszcz.",
+    "ru": "Идёт дождь.",
+    "tag": "weather"
+  }
+]

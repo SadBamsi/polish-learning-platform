@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 export const DEFAULT_PORT = 3000;
 export const DEFAULT_DATABASE_URL = './data/app.sqlite';
+export const DEFAULT_AUDIO_DIR = './data/audio';
 
 /**
  * Схема сырых переменных окружения. Имена ключей совпадают с env,
@@ -52,4 +53,22 @@ export function loadConfig(env: Env): Config {
     port: raw.PORT,
     databaseUrl: raw.DATABASE_URL,
   };
+}
+
+/**
+ * Каталог, из которого сервер раздаёт аудио по `/audio/...`.
+ * Пустая строка (или строка из одних пробелов) считается ошибкой конфигурации.
+ */
+export function loadAudioDir(env: Env): string {
+  const raw = env.AUDIO_DIR;
+  if (raw === undefined) {
+    return DEFAULT_AUDIO_DIR;
+  }
+
+  const trimmed = raw.trim();
+  if (trimmed === '') {
+    throw new Error('AUDIO_DIR не может быть пустой строкой');
+  }
+
+  return trimmed;
 }
