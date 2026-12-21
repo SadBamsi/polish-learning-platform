@@ -14,6 +14,7 @@ export interface ApiDeps {
   srs: Srs;
   now?: () => Date;
   random?: () => number;
+  audioDir?: string;
 }
 
 interface Issue {
@@ -23,10 +24,13 @@ interface Issue {
 
 /** Плоский список проблем валидации: путь — ключи через точку. */
 function toIssues(error: z.ZodError): Issue[] {
-  return error.issues.map((issue) => ({
-    path: issue.path.map((part) => String(part)).join('.'),
-    message: issue.message,
-  }));
+  return error.issues.map((issue) => {
+    const path = issue.path.map((part) => String(part)).join('.');
+    return {
+      path,
+      message: issue.message,
+    };
+  });
 }
 
 /** 400 с телом `ErrorResponse` и списком проблем. */

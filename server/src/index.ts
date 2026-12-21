@@ -1,5 +1,6 @@
+import path from 'node:path';
 import { buildApp } from './app.js';
-import { loadConfig } from './config.js';
+import { loadAudioDir, loadConfig } from './config.js';
 import { createDb, migrateDb } from './db/db.js';
 import { createSrs } from './srs/scheduler.js';
 
@@ -18,7 +19,8 @@ function closeDb(): void {
 try {
   migrateDb(handle.db);
   const srs = await createSrs();
-  const app = buildApp(config, { db: handle.db, srs });
+  const audioDir = path.resolve(loadAudioDir(process.env));
+  const app = buildApp(config, { db: handle.db, srs, audioDir });
 
   app.addHook('onClose', async () => {
     closeDb();

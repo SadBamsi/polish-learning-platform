@@ -40,6 +40,6 @@ export function expectedTestPath(relPath: string): string | null {
   if (isTestFile(relPath) || relPath.endsWith('.d.ts')) return null;
   const match = /^(.*)\.(ts|tsx)$/.exec(relPath);
   if (match === null) return null;
-  if (relPath.endsWith('/index.ts') || /\/main\.tsx?$/.test(relPath)) return null;
+  if (relPath.endsWith('/index.ts') || /\/(?:main|cli)\.tsx?$/.test(relPath)) return null;
   return `${match[1] as string}.test.${match[2] as string}`;
 }

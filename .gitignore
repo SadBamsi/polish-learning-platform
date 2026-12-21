@@ -9,7 +9,9 @@ coverage/
 *.sqlite
 *.sqlite-journal
 *.db
-data/
+# данные не коммитим, кроме готового аудио (его раздаёт сервер)
+**/data/*
+!**/data/audio/
+**/data/audio/**/*.part.wav
 .harness/
 .venv/
-data/audio-samples/

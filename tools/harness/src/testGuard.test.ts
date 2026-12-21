@@ -54,6 +54,7 @@ describe('expectedTestPath', () => {
     expect(expectedTestPath('server/src/index.ts')).toBeNull();
     expect(expectedTestPath('shared/src/index.ts')).toBeNull();
     expect(expectedTestPath('web/src/main.tsx')).toBeNull();
+    expect(expectedTestPath('server/src/content/cli.ts')).toBeNull();
     expect(expectedTestPath('server/src/types.d.ts')).toBeNull();
     expect(expectedTestPath('tools/harness/src/a.ts')).toBeNull();
     expect(expectedTestPath('src/a.ts')).toBeNull();
