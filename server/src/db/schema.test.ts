@@ -71,6 +71,9 @@ describe('schema: таблицы', () => {
         'reps',
         'lapses',
         'state',
+        'stability_fast',
+        'scheduled_days',
+        'learning_step',
         'last_review',
       ].sort(),
     );
@@ -80,6 +83,9 @@ describe('schema: таблицы', () => {
     expect(notNull.kind).toBe(true);
     expect(notNull.due).toBe(true);
     expect(notNull.last_review).toBe(false);
+    expect(notNull.stability_fast).toBe(true);
+    expect(notNull.scheduled_days).toBe(true);
+    expect(notNull.learning_step).toBe(true);
 
     expect(config.foreignKeys).toHaveLength(1);
     expect(config.indexes.length).toBeGreaterThan(0);

@@ -109,3 +109,9 @@ docs/            architecture.md, tasks/
 - Голос: `pl_PL-gosia-medium`, выбран пользователем на слух по образцам. Файлы голоса: `data/voices/` (не в git; скачиваются `python -m piper.download_voices --download-dir data/voices pl_PL-gosia-medium`).
 - Не выбраны: darkman, mc_speech (файлов в data/voices пока оставлены).
 - Качество произношения оценивал пользователь; автоматической проверки нет.
+
+## 8. ts-fsrs v6 (проверено на 6.0.1)
+
+- API отличается от v5: `await DefaultScheduler({ version: 'FSRS-7' })`, `scheduler.newCard({ now, cardId })`, `scheduler.review({ card, grade, now })` → `{ card, revlog }`.
+- Для `review` обязательны все поля карточки: `cardId` (строка), `stability`, `stabilityFast`, `difficulty`, `state`, `scheduleStatus`, `dueAt`, `lastReviewAt`, `reps`, `lapses`, `scheduledDays`, `learningStep`. Поэтому в таблице `cards` есть `stability_fast`, `scheduled_days`, `learning_step` (миграция 0001).
+- Без явной версии тип планировщика — объединение FSRS-6 и FSRS-7 и `stabilityFast` «пропадает» в типах.
