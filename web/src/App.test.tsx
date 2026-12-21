@@ -2,7 +2,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { QueueItem, Rating, ReviewRequest, ReviewResponse } from '@plp/shared';
+import type { CardKind, QueueItem, Rating, ReviewRequest, ReviewResponse } from '@plp/shared';
 import { ApiError } from './api.js';
 import type { ApiClient } from './api.js';
 import type { AudioPlayer } from './audio.js';
@@ -10,10 +10,16 @@ import { App } from './App.js';
 
 afterEach(cleanup);
 
-function makeItem(cardId: number, pl: string, ru: string, options: readonly string[]): QueueItem {
+function makeItem(
+  cardId: number,
+  pl: string,
+  ru: string,
+  options: readonly string[],
+  kind: CardKind = 'listen_choose',
+): QueueItem {
   return {
     cardId,
-    kind: 'listen_choose',
+    kind,
     phrase: {
       id: cardId * 10,
       pl,
@@ -22,7 +28,7 @@ function makeItem(cardId: number, pl: string, ru: string, options: readonly stri
       audioSlowPath: null,
       tag: 'greetings',
     },
-    options: [...options],
+    options: kind === 'listen_choose' ? [...options] : null,
   };
 }
 
@@ -30,6 +36,13 @@ function makeQueue(): QueueItem[] {
   return [
     makeItem(1, 'Dobry dzień', 'Добрый день', ['Добрый день', 'Спокойной ночи']),
     makeItem(2, 'Do widzenia', 'До свидания', ['До свидания', 'Пока']),
+  ];
+}
+
+function makeMixedQueue(): QueueItem[] {
+  return [
+    makeItem(1, 'Dobry dzień', 'Добрый день', ['Добрый день', 'Спокойной ночи']),
+    makeItem(2, 'Do widzenia', 'До свидания', [], 'listen_type'),
   ];
 }
 
@@ -53,8 +66,8 @@ function button(name: string): HTMLButtonElement {
   return screen.getByRole('button', { name }) as HTMLButtonElement;
 }
 
-function makeGetQueue(): () => Promise<QueueItem[]> {
-  return vi.fn(async (): Promise<QueueItem[]> => makeQueue());
+function makeGetQueue(items: readonly QueueItem[] = makeQueue()): () => Promise<QueueItem[]> {
+  return vi.fn(async (): Promise<QueueItem[]> => [...items]);
 }
 
 function makeApi(getQueue: () => Promise<QueueItem[]>): ApiClient {
@@ -77,7 +90,7 @@ describe('App', () => {
     expect(screen.queryByText('Загрузка…')).toBeNull();
     expect(button('Добрый день')).toBeDefined();
     expect(getQueue).toHaveBeenCalledTimes(1);
-    expect(getQueue).toHaveBeenCalledWith({ limit: 10, kind: 'listen_choose' });
+    expect(getQueue).toHaveBeenCalledWith({ limit: 10 });
   });
 
   it('верный ответ отправляет rating 3, неверный — rating 1', async () => {
@@ -189,5 +202,95 @@ describe('App', () => {
 
     await user.click(button('Дальше'));
     expect(await screen.findByText('Карточка 2 из 2')).toBeDefined();
+  });
+
+  it('очередь из обоих видов: выбор, затем диктант', async () => {
+    const user = userEvent.setup();
+    render(<App api={makeApi(makeGetQueue(makeMixedQueue()))} player={makePlayer()} />);
+
+    expect(await screen.findByText('Карточка 1 из 2')).toBeDefined();
+    expect(button('Добрый день')).toBeDefined();
+    expect(screen.queryByLabelText('Что вы услышали?')).toBeNull();
+
+    await user.click(button('Добрый день'));
+    await user.click(button('Дальше'));
+
+    expect(await screen.findByText('Карточка 2 из 2')).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'Добрый день' })).toBeNull();
+    expect(screen.getByLabelText('Что вы услышали?')).toBeDefined();
+  });
+
+  it('диктант: точный ввод отправляет rating 3', async () => {
+    const user = userEvent.setup();
+    const api = makeApi(
+      makeGetQueue([makeItem(7, 'Dobry dzień', 'Добрый день', [], 'listen_type')]),
+    );
+    render(<App api={api} player={makePlayer()} />);
+
+    await screen.findByText('Карточка 1 из 1');
+    await user.type(screen.getByLabelText('Что вы услышали?'), 'Dobry dzień');
+    await user.click(button('Проверить'));
+
+    expect(await screen.findByText('Верно!')).toBeDefined();
+    expect(api.postReview).toHaveBeenCalledTimes(1);
+    expect(api.postReview).toHaveBeenCalledWith({ cardId: 7, rating: 3 });
+  });
+
+  it('диктант: ввод без диакритики отправляет rating 2', async () => {
+    const user = userEvent.setup();
+    const api = makeApi(
+      makeGetQueue([makeItem(7, 'Dobry dzień', 'Добрый день', [], 'listen_type')]),
+    );
+    render(<App api={api} player={makePlayer()} />);
+
+    await screen.findByText('Карточка 1 из 1');
+    await user.type(screen.getByLabelText('Что вы услышали?'), 'Dobry dzien');
+    await user.click(button('Проверить'));
+
+    expect(await screen.findByText('Почти верно: проверьте польские буквы')).toBeDefined();
+    expect(api.postReview).toHaveBeenCalledTimes(1);
+    expect(api.postReview).toHaveBeenCalledWith({ cardId: 7, rating: 2 });
+  });
+
+  it('диктант: неверный ввод отправляет rating 1', async () => {
+    const user = userEvent.setup();
+    const api = makeApi(
+      makeGetQueue([makeItem(7, 'Dobry dzień', 'Добрый день', [], 'listen_type')]),
+    );
+    render(<App api={api} player={makePlayer()} />);
+
+    await screen.findByText('Карточка 1 из 1');
+    await user.type(screen.getByLabelText('Что вы услышали?'), 'Dobranoc');
+    await user.click(button('Проверить'));
+
+    expect(await screen.findByText('Неверно')).toBeDefined();
+    expect(api.postReview).toHaveBeenCalledTimes(1);
+    expect(api.postReview).toHaveBeenCalledWith({ cardId: 7, rating: 1 });
+  });
+
+  it('ошибка postReview на диктанте показывает сообщение, «Дальше» работает', async () => {
+    const user = userEvent.setup();
+    const postReview = vi.fn(async (): Promise<ReviewResponse> => {
+      throw new ApiError(500, 'boom', 'Сервер упал');
+    });
+    const failing: ApiClient = {
+      getQueue: makeGetQueue(makeMixedQueue()),
+      postReview,
+    };
+    render(<App api={failing} player={makePlayer()} />);
+
+    await screen.findByText('Карточка 1 из 2');
+    await user.click(button('Добрый день'));
+    await user.click(button('Дальше'));
+
+    await screen.findByText('Карточка 2 из 2');
+    await user.type(screen.getByLabelText('Что вы услышали?'), 'Dobry dzień');
+    await user.click(button('Проверить'));
+
+    expect(await screen.findByText('Не удалось сохранить оценку')).toBeDefined();
+    expect(postReview).toHaveBeenCalledTimes(2);
+
+    await user.click(button('Дальше'));
+    expect(await screen.findByText('Сессия завершена')).toBeDefined();
   });
 });
