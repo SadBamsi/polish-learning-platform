@@ -49,12 +49,13 @@ export function DictationExercise(props: DictationExerciseProps): ReactElement {
   };
 
   return (
-    <section>
+    <section className="exercise">
       <AudioControls phrase={item.phrase} player={player} />
-      <form onSubmit={submit}>
+      <form className="dictation" onSubmit={submit}>
         <label htmlFor={INPUT_ID}>Что вы услышали?</label>
         <input
           id={INPUT_ID}
+          className="dictation-input"
           type="text"
           lang="pl"
           autoComplete="off"
@@ -66,18 +67,21 @@ export function DictationExercise(props: DictationExerciseProps): ReactElement {
             setValue(event.target.value);
           }}
         />
-        <button type="submit" disabled={answer !== null || !canCheck}>
+        <button type="submit" className="btn btn-primary" disabled={answer !== null || !canCheck}>
           Проверить
         </button>
       </form>
       {answer !== null ? (
-        <div>
-          <p>{summary(answer.result)}</p>
+        <div className="feedback" data-result={answer.result}>
+          <p className="feedback-title">{summary(answer.result)}</p>
           <p>
-            Правильно: <span lang="pl">{item.phrase.pl}</span>
+            Правильно:{' '}
+            <span className="polish" lang="pl">
+              {item.phrase.pl}
+            </span>
           </p>
           <p>Перевод: {item.phrase.ru}</p>
-          <button type="button" onClick={onNext}>
+          <button type="button" className="btn btn-primary" onClick={onNext}>
             Дальше
           </button>
         </div>
