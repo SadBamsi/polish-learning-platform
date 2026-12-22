@@ -31,17 +31,32 @@ export function ChooseExercise(props: ChooseExerciseProps): ReactElement {
     onAnswer({ selected: next.selected, correct: next.correct });
   };
 
+  const stateFor = (option: string): string | undefined => {
+    if (answer === null) {
+      return undefined;
+    }
+    if (option === item.phrase.ru) {
+      return 'correct';
+    }
+    if (option === answer.selected) {
+      return 'wrong';
+    }
+    return undefined;
+  };
+
   return (
-    <section>
+    <section className="exercise">
       <AudioControls phrase={item.phrase} player={player} />
       {options.length === 0 ? (
         <p>Нет вариантов ответа</p>
       ) : (
-        <div>
+        <div className="options">
           {options.map((option) => (
             <button
               key={option}
               type="button"
+              className="btn option"
+              data-state={stateFor(option)}
               disabled={answer !== null}
               onClick={() => {
                 choose(option);
@@ -53,11 +68,13 @@ export function ChooseExercise(props: ChooseExerciseProps): ReactElement {
         </div>
       )}
       {answer !== null ? (
-        <div>
-          <p>{answer.correct ? 'Верно!' : 'Неверно'}</p>
+        <div className="feedback" data-result={answer.correct ? 'correct' : 'wrong'}>
+          <p className="feedback-title">{answer.correct ? 'Верно!' : 'Неверно'}</p>
           <p>Правильный ответ: {item.phrase.ru}</p>
-          <p lang="pl">{item.phrase.pl}</p>
-          <button type="button" onClick={onNext}>
+          <p className="polish" lang="pl">
+            {item.phrase.pl}
+          </p>
+          <button type="button" className="btn btn-primary" onClick={onNext}>
             Дальше
           </button>
         </div>

@@ -27,9 +27,10 @@ export function AudioControls(props: AudioControlsProps): ReactElement {
   };
 
   return (
-    <div>
+    <div className="audio-controls">
       <button
         type="button"
+        className="btn btn-audio"
         disabled={!hasAudio}
         onClick={() => {
           void play(phrase.audioPath ?? '');
@@ -39,6 +40,7 @@ export function AudioControls(props: AudioControlsProps): ReactElement {
       </button>
       <button
         type="button"
+        className="btn btn-audio btn-slow"
         disabled={noAudio}
         onClick={() => {
           void play(phrase.audioSlowPath ?? phrase.audioPath ?? '');
@@ -46,8 +48,8 @@ export function AudioControls(props: AudioControlsProps): ReactElement {
       >
         Медленнее
       </button>
-      {noAudio ? <p>Аудио пока недоступно</p> : null}
-      {audioError ? <p>Не удалось воспроизвести звук</p> : null}
+      {noAudio ? <p className="warning">Аудио пока недоступно</p> : null}
+      {audioError ? <p className="warning">Не удалось воспроизвести звук</p> : null}
     </div>
   );
 }

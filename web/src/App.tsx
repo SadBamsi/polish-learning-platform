@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import type { QueueItem, Rating } from '@plp/shared';
 import { ApiError } from './api.js';
 import type { ApiClient } from './api.js';
@@ -20,6 +20,16 @@ const UNKNOWN_ERROR_MESSAGE = 'неизвестная ошибка';
 
 function describeError(error: unknown): string {
   return error instanceof ApiError ? error.message : UNKNOWN_ERROR_MESSAGE;
+}
+
+function Shell(props: { children: ReactNode }): ReactElement {
+  const { children } = props;
+  return (
+    <main className="app">
+      <h1 className="app-title">Польский на слух</h1>
+      <div className="card">{children}</div>
+    </main>
+  );
 }
 
 export function App(props: AppProps): ReactElement {
@@ -96,34 +106,42 @@ export function App(props: AppProps): ReactElement {
   };
 
   if (loading) {
-    return <p>Загрузка…</p>;
+    return (
+      <Shell>
+        <p className="message">Загрузка…</p>
+      </Shell>
+    );
   }
 
   if (error !== null) {
     return (
-      <div>
-        <p>Не удалось загрузить карточки: {error}</p>
-        <button type="button" onClick={reload}>
+      <Shell>
+        <p className="message">Не удалось загрузить карточки: {error}</p>
+        <button type="button" className="btn btn-primary" onClick={reload}>
           Повторить
         </button>
-      </div>
+      </Shell>
     );
   }
 
   if (items.length === 0) {
-    return <p>На сегодня всё. Возвращайтесь позже.</p>;
+    return (
+      <Shell>
+        <p className="message">На сегодня всё. Возвращайтесь позже.</p>
+      </Shell>
+    );
   }
 
   const item: QueueItem | undefined = items[index];
 
   if (item === undefined) {
     return (
-      <div>
-        <p>Сессия завершена</p>
-        <button type="button" onClick={reload}>
+      <Shell>
+        <p className="message">Сессия завершена</p>
+        <button type="button" className="btn btn-primary" onClick={reload}>
           Загрузить ещё
         </button>
-      </div>
+      </Shell>
     );
   }
 
@@ -162,12 +180,18 @@ export function App(props: AppProps): ReactElement {
   }
 
   return (
-    <div>
-      <p>
+    <Shell>
+      <p className="progress-text">
         Карточка {index + 1} из {items.length}
       </p>
+      <progress
+        className="progress-bar"
+        max={items.length}
+        value={index}
+        aria-label="Прогресс сессии"
+      />
       {exercise}
-      {saveError ? <p>Не удалось сохранить оценку</p> : null}
-    </div>
+      {saveError ? <p className="warning">Не удалось сохранить оценку</p> : null}
+    </Shell>
   );
 }
